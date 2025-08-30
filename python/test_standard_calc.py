@@ -17,7 +17,7 @@ def test_bound_basic1():
 
 def test_between_basic1():
     assert is_angle_between(0, 1, 2)
-    assert not is_angle_between(0, 3, 2) 
+    assert not is_angle_between(0, 3, 2)
     assert is_angle_between(170, -175, -160)
     assert not is_angle_between(-170, 170, -160)
     assert not is_angle_between(45, 90, 270)
