@@ -11,7 +11,7 @@ def bound_to_180(angle):
     Returns:
         float: The bounded angle in degrees.
     """
-    return 0
+    return float((angle + 180) % 360 - 180)
 
 
 def is_angle_between(first_angle, middle_angle, second_angle):
@@ -29,4 +29,17 @@ def is_angle_between(first_angle, middle_angle, second_angle):
     Returns:
         bool: True when `middle_angle` is not in the reflex angle of `first_angle` and `second_angle`, false otherwise.
     """
-    return True
+    a1 = bound_to_180(first_angle)
+    a2 = bound_to_180(second_angle)
+    mid = bound_to_180(middle_angle)
+
+    diff = (a2 - a1) % 360
+    if diff > 180:
+        a1, a2 = a2, a1
+        diff = (a2 - a1) % 360
+
+    diff_mid = (mid - a1) % 360
+
+    if 0 <= diff_mid <= diff:
+        return True
+    return False
